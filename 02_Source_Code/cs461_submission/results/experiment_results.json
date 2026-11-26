@@ -1,0 +1,2675 @@
+{
+  "generated_at": "2026-11-22 22:39:45",
+  "seed": 42,
+  "dataset": {
+    "name": "Wisesight Sentiment Corpus",
+    "raw_train_total": 24063,
+    "raw_test_total": 2674,
+    "raw_total": 26737,
+    "raw_train_counts": {
+      "neu": 13105,
+      "neg": 6140,
+      "pos": 4300,
+      "q": 518
+    },
+    "raw_test_counts": {
+      "neg": 683,
+      "neu": 1456,
+      "pos": 478,
+      "q": 57
+    },
+    "usable_3class_total": 26162,
+    "official_train_3class": 23545,
+    "train_split_count": 20013,
+    "val_split_count": 3532,
+    "test_split_count": 2617,
+    "train_dist": {
+      "เชิงกลาง": 11139,
+      "เชิงลบ": 5219,
+      "เชิงบวก": 3655
+    },
+    "val_dist": {
+      "เชิงกลาง": 1966,
+      "เชิงลบ": 921,
+      "เชิงบวก": 645
+    },
+    "test_dist": {
+      "เชิงกลาง": 1456,
+      "เชิงลบ": 683,
+      "เชิงบวก": 478
+    },
+    "max_seq_len": 80,
+    "vocab_min_freq": 2,
+    "vocab_size": 13041,
+    "total_unique_train_tokens": 23133,
+    "word_tfidf_dim": 8000,
+    "char_tfidf_dim": 12000,
+    "total_lex_dim": 20000,
+    "token_len_stats": {
+      "mean": 20.32,
+      "median": 10,
+      "p75": 23,
+      "p90": 48,
+      "p95": 71,
+      "p99": 152,
+      "max": 467,
+      "empty_after_clean_train": 89,
+      "empty_after_clean_test": 10
+    },
+    "soft_class_weights": {
+      "เชิงกลาง": 0.7739,
+      "เชิงบวก": 1.351,
+      "เชิงลบ": 1.1306
+    }
+  },
+  "classical_baselines": [
+    {
+      "accuracy": 0.687,
+      "macro_f1": 0.6636,
+      "weighted_f1": 0.6927,
+      "macro_precision": 0.6523,
+      "macro_recall": 0.6872,
+      "neg_recall": 0.795,
+      "classification_report": {
+        "เชิงกลาง": {
+          "precision": 0.7952302631578947,
+          "recall": 0.6641483516483516,
+          "f1-score": 0.7238023952095808,
+          "support": 1456.0
+        },
+        "เชิงบวก": {
+          "precision": 0.45569620253164556,
+          "recall": 0.602510460251046,
+          "f1-score": 0.518918918918919,
+          "support": 478.0
+        },
+        "เชิงลบ": {
+          "precision": 0.706111833550065,
+          "recall": 0.7950219619326501,
+          "f1-score": 0.7479338842975206,
+          "support": 683.0
+        },
+        "accuracy": 0.6870462361482613,
+        "macro avg": {
+          "precision": 0.6523460997465351,
+          "recall": 0.6872269246106826,
+          "f1-score": 0.6635517328086734,
+          "support": 2617.0
+        },
+        "weighted avg": {
+          "precision": 0.7099550746208312,
+          "recall": 0.6870462361482613,
+          "f1-score": 0.6926780182054258,
+          "support": 2617.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          967,
+          304,
+          185
+        ],
+        [
+          149,
+          288,
+          41
+        ],
+        [
+          100,
+          40,
+          543
+        ]
+      ],
+      "model_name": "TF-IDF + Logistic Regression (Balanced)",
+      "short_name": "Logistic Regression (Balanced)",
+      "family": "Classical ML Baseline",
+      "total_params": 24003,
+      "train_time_sec": 5.18,
+      "inference_ms_per_1000": 170.98
+    },
+    {
+      "accuracy": 0.7382,
+      "macro_f1": 0.6619,
+      "weighted_f1": 0.7201,
+      "macro_precision": 0.7384,
+      "macro_recall": 0.6384,
+      "neg_recall": 0.6896,
+      "classification_report": {
+        "เชิงกลาง": {
+          "precision": 0.7275265214963708,
+          "recall": 0.8949175824175825,
+          "f1-score": 0.8025870033877426,
+          "support": 1456.0
+        },
+        "เชิงบวก": {
+          "precision": 0.7053571428571429,
+          "recall": 0.3305439330543933,
+          "f1-score": 0.45014245014245013,
+          "support": 478.0
+        },
+        "เชิงลบ": {
+          "precision": 0.782392026578073,
+          "recall": 0.6896046852122987,
+          "f1-score": 0.7330739299610894,
+          "support": 683.0
+        },
+        "accuracy": 0.7382499044707681,
+        "macro avg": {
+          "precision": 0.7384252303105289,
+          "recall": 0.6383554002280915,
+          "f1-score": 0.6619344611637606,
+          "support": 2617.0
+        },
+        "weighted avg": {
+          "precision": 0.7377963636749156,
+          "recall": 0.7382499044707681,
+          "f1-score": 0.7200704097302517,
+          "support": 2617.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1303,
+          58,
+          95
+        ],
+        [
+          284,
+          158,
+          36
+        ],
+        [
+          204,
+          8,
+          471
+        ]
+      ],
+      "model_name": "TF-IDF + LinearSVC (Calibrated)",
+      "short_name": "LinearSVC (Calibrated)",
+      "family": "Classical ML Baseline",
+      "total_params": 72009,
+      "train_time_sec": 3.91,
+      "inference_ms_per_1000": 127.11
+    },
+    {
+      "accuracy": 0.7077,
+      "macro_f1": 0.6171,
+      "weighted_f1": 0.6848,
+      "macro_precision": 0.6975,
+      "macro_recall": 0.6041,
+      "neg_recall": 0.6867,
+      "classification_report": {
+        "เชิงกลาง": {
+          "precision": 0.7155858930602957,
+          "recall": 0.864010989010989,
+          "f1-score": 0.7828251400124455,
+          "support": 1456.0
+        },
+        "เชิงบวก": {
+          "precision": 0.6830601092896175,
+          "recall": 0.2615062761506276,
+          "f1-score": 0.37821482602118,
+          "support": 478.0
+        },
+        "เชิงลบ": {
+          "precision": 0.6937869822485208,
+          "recall": 0.6866764275256223,
+          "f1-score": 0.6902133922001472,
+          "support": 683.0
+        },
+        "accuracy": 0.707680550248376,
+        "macro avg": {
+          "precision": 0.6974776615328113,
+          "recall": 0.6040645642290796,
+          "f1-score": 0.6170844527445909,
+          "support": 2617.0
+        },
+        "weighted avg": {
+          "precision": 0.7039557896109925,
+          "recall": 0.707680550248376,
+          "f1-score": 0.6847519440462152,
+          "support": 2617.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1258,
+          49,
+          149
+        ],
+        [
+          295,
+          125,
+          58
+        ],
+        [
+          205,
+          9,
+          469
+        ]
+      ],
+      "model_name": "TF-IDF + Multinomial Naive Bayes",
+      "short_name": "Multinomial Naive Bayes",
+      "family": "Classical ML Baseline",
+      "total_params": 24003,
+      "train_time_sec": 3.4,
+      "inference_ms_per_1000": 124.55
+    },
+    {
+      "accuracy": 0.6947,
+      "macro_f1": 0.623,
+      "weighted_f1": 0.6816,
+      "macro_precision": 0.6546,
+      "macro_recall": 0.6115,
+      "neg_recall": 0.6881,
+      "classification_report": {
+        "เชิงกลาง": {
+          "precision": 0.718335343787696,
+          "recall": 0.8179945054945055,
+          "f1-score": 0.7649325626204239,
+          "support": 1456.0
+        },
+        "เชิงบวก": {
+          "precision": 0.5451388888888888,
+          "recall": 0.3284518828451883,
+          "f1-score": 0.40992167101827676,
+          "support": 478.0
+        },
+        "เชิงลบ": {
+          "precision": 0.7004470938897168,
+          "recall": 0.6881405563689604,
+          "f1-score": 0.6942392909896603,
+          "support": 683.0
+        },
+        "accuracy": 0.6946885747038594,
+        "macro avg": {
+          "precision": 0.6546404421887672,
+          "recall": 0.6115289815695514,
+          "f1-score": 0.6230311748761204,
+          "support": 2617.0
+        },
+        "weighted avg": {
+          "precision": 0.6820321033895494,
+          "recall": 0.6946885747038594,
+          "f1-score": 0.6816392073626333,
+          "support": 2617.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1191,
+          118,
+          147
+        ],
+        [
+          267,
+          157,
+          54
+        ],
+        [
+          200,
+          13,
+          470
+        ]
+      ],
+      "model_name": "TF-IDF + Random Forest (Balanced)",
+      "short_name": "Random Forest (Balanced)",
+      "family": "Classical ML Baseline",
+      "total_params": 1753832,
+      "train_time_sec": 6.52,
+      "inference_ms_per_1000": 147.06
+    }
+  ],
+  "deep_learning_models": [
+    {
+      "accuracy": 0.7188,
+      "macro_f1": 0.6754,
+      "weighted_f1": 0.7163,
+      "macro_precision": 0.6795,
+      "macro_recall": 0.6727,
+      "neg_recall": 0.754,
+      "classification_report": {
+        "เชิงกลาง": {
+          "precision": 0.7631224764468372,
+          "recall": 0.7788461538461539,
+          "f1-score": 0.7709041468388851,
+          "support": 1456.0
+        },
+        "เชิงบวก": {
+          "precision": 0.5458823529411765,
+          "recall": 0.48535564853556484,
+          "f1-score": 0.5138427464008859,
+          "support": 478.0
+        },
+        "เชิงลบ": {
+          "precision": 0.7294617563739377,
+          "recall": 0.7540263543191801,
+          "f1-score": 0.7415406767458603,
+          "support": 683.0
+        },
+        "accuracy": 0.7187619411539932,
+        "macro avg": {
+          "precision": 0.6794888619206505,
+          "recall": 0.6727427189002997,
+          "f1-score": 0.6754291899952104,
+          "support": 2617.0
+        },
+        "weighted avg": {
+          "precision": 0.7146581849506598,
+          "recall": 0.7187619411539932,
+          "f1-score": 0.7162879452787401,
+          "support": 2617.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1134,
+          170,
+          152
+        ],
+        [
+          207,
+          232,
+          39
+        ],
+        [
+          145,
+          23,
+          515
+        ]
+      ],
+      "model_name": "TextCNN (k=2,3,4)",
+      "family": "Deep Learning (PyTorch)",
+      "total_params": 1799395,
+      "layer_breakdown": [
+        {
+          "name": "embedding",
+          "module_type": "Embedding",
+          "params": 1669248
+        },
+        {
+          "name": "emb_dropout",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "convs.0.0",
+          "module_type": "Conv1d",
+          "params": 24672
+        },
+        {
+          "name": "convs.0.1",
+          "module_type": "BatchNorm1d",
+          "params": 192
+        },
+        {
+          "name": "convs.1.0",
+          "module_type": "Conv1d",
+          "params": 36960
+        },
+        {
+          "name": "convs.1.1",
+          "module_type": "BatchNorm1d",
+          "params": 192
+        },
+        {
+          "name": "convs.2.0",
+          "module_type": "Conv1d",
+          "params": 49248
+        },
+        {
+          "name": "convs.2.1",
+          "module_type": "BatchNorm1d",
+          "params": 192
+        },
+        {
+          "name": "classifier.0",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "classifier.1",
+          "module_type": "Linear",
+          "params": 18496
+        },
+        {
+          "name": "classifier.3",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "classifier.4",
+          "module_type": "Linear",
+          "params": 195
+        }
+      ],
+      "best_epoch": 18,
+      "epochs_run": 18,
+      "best_val_acc": 0.7288,
+      "best_val_macro_f1": 0.6817,
+      "test_loss": 0.771,
+      "train_time_sec": 550.43,
+      "inference_ms_per_1000": 995.01,
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "initial_lr": 0.001,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "max_epochs": 18,
+        "early_stop_patience": 5,
+        "label_smoothing": 0.05,
+        "grad_clip": 1.0,
+        "class_weighting": "soft_inverse_sqrt"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0754,
+          "train_acc": 0.535,
+          "val_loss": 0.9944,
+          "val_acc": 0.6079,
+          "val_macro_f1": 0.5041,
+          "lr": 0.001,
+          "epoch_time_sec": 34.74
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.9961,
+          "train_acc": 0.5751,
+          "val_loss": 0.9394,
+          "val_acc": 0.6308,
+          "val_macro_f1": 0.5486,
+          "lr": 0.001,
+          "epoch_time_sec": 30.61
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.9515,
+          "train_acc": 0.6048,
+          "val_loss": 0.8871,
+          "val_acc": 0.6484,
+          "val_macro_f1": 0.5887,
+          "lr": 0.001,
+          "epoch_time_sec": 29.92
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.913,
+          "train_acc": 0.6289,
+          "val_loss": 0.8551,
+          "val_acc": 0.6636,
+          "val_macro_f1": 0.6144,
+          "lr": 0.001,
+          "epoch_time_sec": 30.21
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.8795,
+          "train_acc": 0.646,
+          "val_loss": 0.8304,
+          "val_acc": 0.6673,
+          "val_macro_f1": 0.6259,
+          "lr": 0.001,
+          "epoch_time_sec": 29.8
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.8538,
+          "train_acc": 0.6609,
+          "val_loss": 0.8157,
+          "val_acc": 0.6877,
+          "val_macro_f1": 0.6356,
+          "lr": 0.001,
+          "epoch_time_sec": 30.34
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.834,
+          "train_acc": 0.6755,
+          "val_loss": 0.8008,
+          "val_acc": 0.6956,
+          "val_macro_f1": 0.6466,
+          "lr": 0.001,
+          "epoch_time_sec": 29.96
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.8109,
+          "train_acc": 0.6912,
+          "val_loss": 0.7926,
+          "val_acc": 0.7033,
+          "val_macro_f1": 0.6524,
+          "lr": 0.001,
+          "epoch_time_sec": 30.12
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.786,
+          "train_acc": 0.7051,
+          "val_loss": 0.7872,
+          "val_acc": 0.7118,
+          "val_macro_f1": 0.6587,
+          "lr": 0.001,
+          "epoch_time_sec": 30.84
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.7689,
+          "train_acc": 0.7137,
+          "val_loss": 0.7784,
+          "val_acc": 0.7138,
+          "val_macro_f1": 0.6571,
+          "lr": 0.001,
+          "epoch_time_sec": 30.48
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.7474,
+          "train_acc": 0.7282,
+          "val_loss": 0.7734,
+          "val_acc": 0.6996,
+          "val_macro_f1": 0.6592,
+          "lr": 0.001,
+          "epoch_time_sec": 30.83
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.74,
+          "train_acc": 0.732,
+          "val_loss": 0.765,
+          "val_acc": 0.7132,
+          "val_macro_f1": 0.6702,
+          "lr": 0.001,
+          "epoch_time_sec": 30.9
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.7194,
+          "train_acc": 0.743,
+          "val_loss": 0.7643,
+          "val_acc": 0.6993,
+          "val_macro_f1": 0.6597,
+          "lr": 0.001,
+          "epoch_time_sec": 29.91
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.7088,
+          "train_acc": 0.751,
+          "val_loss": 0.7662,
+          "val_acc": 0.707,
+          "val_macro_f1": 0.6691,
+          "lr": 0.001,
+          "epoch_time_sec": 30.18
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.6913,
+          "train_acc": 0.7591,
+          "val_loss": 0.7595,
+          "val_acc": 0.7123,
+          "val_macro_f1": 0.6686,
+          "lr": 0.001,
+          "epoch_time_sec": 30.48
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.6739,
+          "train_acc": 0.7687,
+          "val_loss": 0.7624,
+          "val_acc": 0.716,
+          "val_macro_f1": 0.6753,
+          "lr": 0.0005,
+          "epoch_time_sec": 30.21
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.6626,
+          "train_acc": 0.7726,
+          "val_loss": 0.761,
+          "val_acc": 0.7234,
+          "val_macro_f1": 0.676,
+          "lr": 0.0005,
+          "epoch_time_sec": 29.88
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.6599,
+          "train_acc": 0.7748,
+          "val_loss": 0.766,
+          "val_acc": 0.7288,
+          "val_macro_f1": 0.6817,
+          "lr": 0.0005,
+          "epoch_time_sec": 30.98
+        }
+      ]
+    },
+    {
+      "accuracy": 0.7042,
+      "macro_f1": 0.668,
+      "weighted_f1": 0.7039,
+      "macro_precision": 0.662,
+      "macro_recall": 0.6787,
+      "neg_recall": 0.8053,
+      "classification_report": {
+        "เชิงกลาง": {
+          "precision": 0.7828358208955224,
+          "recall": 0.720467032967033,
+          "f1-score": 0.7503576537911302,
+          "support": 1456.0
+        },
+        "เชิงบวก": {
+          "precision": 0.5292841648590022,
+          "recall": 0.5104602510460251,
+          "f1-score": 0.5197018104366348,
+          "support": 478.0
+        },
+        "เชิงลบ": {
+          "precision": 0.6740196078431373,
+          "recall": 0.8052708638360175,
+          "f1-score": 0.733822548365577,
+          "support": 683.0
+        },
+        "accuracy": 0.7042414978983569,
+        "macro avg": {
+          "precision": 0.6620465311992206,
+          "recall": 0.678732715949692,
+          "f1-score": 0.6679606708644473,
+          "support": 2617.0
+        },
+        "weighted avg": {
+          "precision": 0.7081246382053292,
+          "recall": 0.7042414978983569,
+          "f1-score": 0.7039124989844425,
+          "support": 2617.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1049,
+          194,
+          213
+        ],
+        [
+          181,
+          244,
+          53
+        ],
+        [
+          110,
+          23,
+          550
+        ]
+      ],
+      "model_name": "BiLSTM + Additive Attention",
+      "family": "Deep Learning (PyTorch)",
+      "total_params": 1874371,
+      "layer_breakdown": [
+        {
+          "name": "embedding",
+          "module_type": "Embedding",
+          "params": 1669248
+        },
+        {
+          "name": "emb_dropout",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "lstm",
+          "module_type": "LSTM",
+          "params": 173568
+        },
+        {
+          "name": "attention.proj",
+          "module_type": "Linear",
+          "params": 18528
+        },
+        {
+          "name": "attention.score",
+          "module_type": "Linear",
+          "params": 96
+        },
+        {
+          "name": "norm",
+          "module_type": "LayerNorm",
+          "params": 384
+        },
+        {
+          "name": "classifier.0",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "classifier.1",
+          "module_type": "Linear",
+          "params": 12352
+        },
+        {
+          "name": "classifier.3",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "classifier.4",
+          "module_type": "Linear",
+          "params": 195
+        }
+      ],
+      "best_epoch": 12,
+      "epochs_run": 17,
+      "best_val_acc": 0.714,
+      "best_val_macro_f1": 0.6753,
+      "test_loss": 0.8245,
+      "train_time_sec": 260.03,
+      "inference_ms_per_1000": 147.98,
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "initial_lr": 0.001,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "max_epochs": 18,
+        "early_stop_patience": 5,
+        "label_smoothing": 0.05,
+        "grad_clip": 1.0,
+        "class_weighting": "soft_inverse_sqrt"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9748,
+          "train_acc": 0.5786,
+          "val_loss": 0.8681,
+          "val_acc": 0.6634,
+          "val_macro_f1": 0.6026,
+          "lr": 0.001,
+          "epoch_time_sec": 16.17
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8751,
+          "train_acc": 0.6503,
+          "val_loss": 0.8113,
+          "val_acc": 0.6911,
+          "val_macro_f1": 0.6434,
+          "lr": 0.001,
+          "epoch_time_sec": 16.07
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.8204,
+          "train_acc": 0.6834,
+          "val_loss": 0.7885,
+          "val_acc": 0.6914,
+          "val_macro_f1": 0.6495,
+          "lr": 0.001,
+          "epoch_time_sec": 16.35
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.7829,
+          "train_acc": 0.7067,
+          "val_loss": 0.7867,
+          "val_acc": 0.7039,
+          "val_macro_f1": 0.6526,
+          "lr": 0.001,
+          "epoch_time_sec": 15.98
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.7524,
+          "train_acc": 0.7197,
+          "val_loss": 0.7755,
+          "val_acc": 0.7024,
+          "val_macro_f1": 0.659,
+          "lr": 0.001,
+          "epoch_time_sec": 15.86
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.7261,
+          "train_acc": 0.7369,
+          "val_loss": 0.7704,
+          "val_acc": 0.7129,
+          "val_macro_f1": 0.667,
+          "lr": 0.001,
+          "epoch_time_sec": 14.76
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.7048,
+          "train_acc": 0.7444,
+          "val_loss": 0.7772,
+          "val_acc": 0.7104,
+          "val_macro_f1": 0.6697,
+          "lr": 0.001,
+          "epoch_time_sec": 14.56
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.6752,
+          "train_acc": 0.7592,
+          "val_loss": 0.7911,
+          "val_acc": 0.714,
+          "val_macro_f1": 0.6725,
+          "lr": 0.001,
+          "epoch_time_sec": 14.5
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.6563,
+          "train_acc": 0.7729,
+          "val_loss": 0.7914,
+          "val_acc": 0.6993,
+          "val_macro_f1": 0.6625,
+          "lr": 0.001,
+          "epoch_time_sec": 14.62
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.6398,
+          "train_acc": 0.7824,
+          "val_loss": 0.7871,
+          "val_acc": 0.7092,
+          "val_macro_f1": 0.6707,
+          "lr": 0.001,
+          "epoch_time_sec": 14.31
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.619,
+          "train_acc": 0.7924,
+          "val_loss": 0.8082,
+          "val_acc": 0.7078,
+          "val_macro_f1": 0.6724,
+          "lr": 0.001,
+          "epoch_time_sec": 18.48
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.5892,
+          "train_acc": 0.8067,
+          "val_loss": 0.8124,
+          "val_acc": 0.714,
+          "val_macro_f1": 0.6753,
+          "lr": 0.0005,
+          "epoch_time_sec": 14.7
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.5747,
+          "train_acc": 0.8144,
+          "val_loss": 0.8195,
+          "val_acc": 0.7033,
+          "val_macro_f1": 0.6706,
+          "lr": 0.0005,
+          "epoch_time_sec": 14.84
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.5635,
+          "train_acc": 0.8174,
+          "val_loss": 0.813,
+          "val_acc": 0.7067,
+          "val_macro_f1": 0.6714,
+          "lr": 0.0005,
+          "epoch_time_sec": 14.67
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.5542,
+          "train_acc": 0.8247,
+          "val_loss": 0.8314,
+          "val_acc": 0.7112,
+          "val_macro_f1": 0.6723,
+          "lr": 0.0005,
+          "epoch_time_sec": 14.69
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.5414,
+          "train_acc": 0.8322,
+          "val_loss": 0.8438,
+          "val_acc": 0.7078,
+          "val_macro_f1": 0.6686,
+          "lr": 0.00025,
+          "epoch_time_sec": 14.78
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.5346,
+          "train_acc": 0.8342,
+          "val_loss": 0.8385,
+          "val_acc": 0.7095,
+          "val_macro_f1": 0.6723,
+          "lr": 0.00025,
+          "epoch_time_sec": 14.68
+        }
+      ]
+    },
+    {
+      "accuracy": 0.7256,
+      "macro_f1": 0.6749,
+      "weighted_f1": 0.7201,
+      "macro_precision": 0.6914,
+      "macro_recall": 0.6642,
+      "neg_recall": 0.7247,
+      "classification_report": {
+        "เชิงกลาง": {
+          "precision": 0.7523749208359721,
+          "recall": 0.8159340659340659,
+          "f1-score": 0.7828665568369028,
+          "support": 1456.0
+        },
+        "เชิงบวก": {
+          "precision": 0.5729442970822282,
+          "recall": 0.45188284518828453,
+          "f1-score": 0.5052631578947369,
+          "support": 478.0
+        },
+        "เชิงลบ": {
+          "precision": 0.7488653555219364,
+          "recall": 0.7247437774524158,
+          "f1-score": 0.7366071428571429,
+          "support": 683.0
+        },
+        "accuracy": 0.7256400458540313,
+        "macro avg": {
+          "precision": 0.691394857813379,
+          "recall": 0.6641868961915888,
+          "f1-score": 0.6749122858629275,
+          "support": 2617.0
+        },
+        "weighted avg": {
+          "precision": 0.7186856310905476,
+          "recall": 0.7256400458540313,
+          "f1-score": 0.7200887179211476,
+          "support": 2617.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1188,
+          139,
+          129
+        ],
+        [
+          225,
+          216,
+          37
+        ],
+        [
+          166,
+          22,
+          495
+        ]
+      ],
+      "model_name": "Subword-Lexical Residual MLP (Ablation)",
+      "family": "Deep Learning (PyTorch)",
+      "total_params": 2602371,
+      "layer_breakdown": [
+        {
+          "name": "lex_branch.in_drop",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "lex_branch.proj",
+          "module_type": "Linear",
+          "params": 2560128
+        },
+        {
+          "name": "lex_branch.proj_norm",
+          "module_type": "LayerNorm",
+          "params": 256
+        },
+        {
+          "name": "lex_branch.proj_drop",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "lex_branch.res_fc1",
+          "module_type": "Linear",
+          "params": 16512
+        },
+        {
+          "name": "lex_branch.res_norm",
+          "module_type": "LayerNorm",
+          "params": 256
+        },
+        {
+          "name": "lex_branch.res_drop",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "lex_branch.res_fc2",
+          "module_type": "Linear",
+          "params": 16512
+        },
+        {
+          "name": "head.0",
+          "module_type": "LayerNorm",
+          "params": 256
+        },
+        {
+          "name": "head.1",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "head.2",
+          "module_type": "Linear",
+          "params": 8256
+        },
+        {
+          "name": "head.4",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "head.5",
+          "module_type": "Linear",
+          "params": 195
+        }
+      ],
+      "best_epoch": 9,
+      "epochs_run": 14,
+      "best_val_acc": 0.7316,
+      "best_val_macro_f1": 0.6799,
+      "test_loss": 0.9177,
+      "train_time_sec": 50.87,
+      "inference_ms_per_1000": 28.52,
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "initial_lr": 0.001,
+        "weight_decay": 0.02,
+        "batch_size": 64,
+        "max_epochs": 18,
+        "early_stop_patience": 5,
+        "label_smoothing": 0.05,
+        "grad_clip": 1.0,
+        "class_weighting": "soft_inverse_sqrt"
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9016,
+          "train_acc": 0.6301,
+          "val_loss": 0.7676,
+          "val_acc": 0.7225,
+          "val_macro_f1": 0.6698,
+          "lr": 0.001,
+          "epoch_time_sec": 3.66
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.7601,
+          "train_acc": 0.7177,
+          "val_loss": 0.7685,
+          "val_acc": 0.7285,
+          "val_macro_f1": 0.6755,
+          "lr": 0.001,
+          "epoch_time_sec": 3.6
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.6862,
+          "train_acc": 0.756,
+          "val_loss": 0.7886,
+          "val_acc": 0.7024,
+          "val_macro_f1": 0.6683,
+          "lr": 0.001,
+          "epoch_time_sec": 3.64
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6374,
+          "train_acc": 0.7796,
+          "val_loss": 0.8219,
+          "val_acc": 0.7225,
+          "val_macro_f1": 0.6764,
+          "lr": 0.001,
+          "epoch_time_sec": 3.63
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.5943,
+          "train_acc": 0.8028,
+          "val_loss": 0.8461,
+          "val_acc": 0.7169,
+          "val_macro_f1": 0.6736,
+          "lr": 0.001,
+          "epoch_time_sec": 3.62
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.5642,
+          "train_acc": 0.8163,
+          "val_loss": 0.8443,
+          "val_acc": 0.7268,
+          "val_macro_f1": 0.6778,
+          "lr": 0.001,
+          "epoch_time_sec": 3.66
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.5409,
+          "train_acc": 0.8311,
+          "val_loss": 0.883,
+          "val_acc": 0.7208,
+          "val_macro_f1": 0.6745,
+          "lr": 0.001,
+          "epoch_time_sec": 3.63
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.515,
+          "train_acc": 0.8426,
+          "val_loss": 0.9279,
+          "val_acc": 0.7228,
+          "val_macro_f1": 0.6706,
+          "lr": 0.001,
+          "epoch_time_sec": 3.65
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.5014,
+          "train_acc": 0.8473,
+          "val_loss": 0.9116,
+          "val_acc": 0.7316,
+          "val_macro_f1": 0.6799,
+          "lr": 0.001,
+          "epoch_time_sec": 3.63
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.4764,
+          "train_acc": 0.8626,
+          "val_loss": 0.8904,
+          "val_acc": 0.7217,
+          "val_macro_f1": 0.6793,
+          "lr": 0.001,
+          "epoch_time_sec": 3.63
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.4551,
+          "train_acc": 0.876,
+          "val_loss": 0.9135,
+          "val_acc": 0.7257,
+          "val_macro_f1": 0.6752,
+          "lr": 0.001,
+          "epoch_time_sec": 3.64
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.4481,
+          "train_acc": 0.8769,
+          "val_loss": 0.928,
+          "val_acc": 0.7341,
+          "val_macro_f1": 0.6721,
+          "lr": 0.001,
+          "epoch_time_sec": 3.63
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.4183,
+          "train_acc": 0.893,
+          "val_loss": 0.9459,
+          "val_acc": 0.7279,
+          "val_macro_f1": 0.6735,
+          "lr": 0.0005,
+          "epoch_time_sec": 3.63
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.3993,
+          "train_acc": 0.9003,
+          "val_loss": 0.9874,
+          "val_acc": 0.724,
+          "val_macro_f1": 0.6716,
+          "lr": 0.0005,
+          "epoch_time_sec": 3.62
+        }
+      ]
+    },
+    {
+      "accuracy": 0.7153,
+      "macro_f1": 0.6703,
+      "weighted_f1": 0.7116,
+      "macro_precision": 0.6785,
+      "macro_recall": 0.6654,
+      "neg_recall": 0.7452,
+      "classification_report": {
+        "เชิงกลาง": {
+          "precision": 0.7543046357615895,
+          "recall": 0.7822802197802198,
+          "f1-score": 0.7680377612946729,
+          "support": 1456.0
+        },
+        "เชิงบวก": {
+          "precision": 0.5642317380352645,
+          "recall": 0.4686192468619247,
+          "f1-score": 0.512,
+          "support": 478.0
+        },
+        "เชิงลบ": {
+          "precision": 0.7169014084507043,
+          "recall": 0.7452415812591509,
+          "f1-score": 0.7307968413496052,
+          "support": 683.0
+        },
+        "accuracy": 0.715322888803974,
+        "macro avg": {
+          "precision": 0.6784792607491861,
+          "recall": 0.6653803493004318,
+          "f1-score": 0.670278200881426,
+          "support": 2617.0
+        },
+        "weighted avg": {
+          "precision": 0.7098257479639135,
+          "recall": 0.715322888803974,
+          "f1-score": 0.7115526263228217,
+          "support": 2617.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1139,
+          152,
+          165
+        ],
+        [
+          218,
+          224,
+          36
+        ],
+        [
+          153,
+          21,
+          509
+        ]
+      ],
+      "model_name": "ThaiSentiFusionNet (Proposed)",
+      "family": "Deep Learning (PyTorch)",
+      "total_params": 4478403,
+      "layer_breakdown": [
+        {
+          "name": "embedding",
+          "module_type": "Embedding",
+          "params": 1669248
+        },
+        {
+          "name": "emb_dropout",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "bigru",
+          "module_type": "GRU",
+          "params": 130176
+        },
+        {
+          "name": "attention.proj",
+          "module_type": "Linear",
+          "params": 18528
+        },
+        {
+          "name": "attention.score",
+          "module_type": "Linear",
+          "params": 96
+        },
+        {
+          "name": "seq_norm",
+          "module_type": "LayerNorm",
+          "params": 384
+        },
+        {
+          "name": "seq_proj",
+          "module_type": "Linear",
+          "params": 24704
+        },
+        {
+          "name": "seq_drop",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "lex_branch.in_drop",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "lex_branch.proj",
+          "module_type": "Linear",
+          "params": 2560128
+        },
+        {
+          "name": "lex_branch.proj_norm",
+          "module_type": "LayerNorm",
+          "params": 256
+        },
+        {
+          "name": "lex_branch.proj_drop",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "lex_branch.res_fc1",
+          "module_type": "Linear",
+          "params": 16512
+        },
+        {
+          "name": "lex_branch.res_norm",
+          "module_type": "LayerNorm",
+          "params": 256
+        },
+        {
+          "name": "lex_branch.res_drop",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "lex_branch.res_fc2",
+          "module_type": "Linear",
+          "params": 16512
+        },
+        {
+          "name": "gate_proj",
+          "module_type": "Linear",
+          "params": 32896
+        },
+        {
+          "name": "head.0",
+          "module_type": "LayerNorm",
+          "params": 256
+        },
+        {
+          "name": "head.1",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "head.2",
+          "module_type": "Linear",
+          "params": 8256
+        },
+        {
+          "name": "head.4",
+          "module_type": "Dropout",
+          "params": 0
+        },
+        {
+          "name": "head.5",
+          "module_type": "Linear",
+          "params": 195
+        }
+      ],
+      "best_epoch": 5,
+      "epochs_run": 10,
+      "best_val_acc": 0.7347,
+      "best_val_macro_f1": 0.6866,
+      "test_loss": 0.8644,
+      "train_time_sec": 167.43,
+      "inference_ms_per_1000": 134.28,
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "initial_lr": 0.0008,
+        "weight_decay": 0.02,
+        "batch_size": 64,
+        "max_epochs": 18,
+        "early_stop_patience": 5,
+        "label_smoothing": 0.05,
+        "grad_clip": 1.0,
+        "class_weighting": "soft_inverse_sqrt",
+        "lex_branch_lr": 0.00025,
+        "lex_branch_weight_decay": 0.06,
+        "lex_in_dropout": 0.6
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9468,
+          "train_acc": 0.5999,
+          "val_loss": 0.8212,
+          "val_acc": 0.6993,
+          "val_macro_f1": 0.6517,
+          "lr": 0.0008,
+          "epoch_time_sec": 16.83
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8086,
+          "train_acc": 0.6862,
+          "val_loss": 0.7924,
+          "val_acc": 0.7149,
+          "val_macro_f1": 0.6713,
+          "lr": 0.0008,
+          "epoch_time_sec": 16.51
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.7492,
+          "train_acc": 0.7192,
+          "val_loss": 0.7984,
+          "val_acc": 0.722,
+          "val_macro_f1": 0.6772,
+          "lr": 0.0008,
+          "epoch_time_sec": 16.62
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.7029,
+          "train_acc": 0.7439,
+          "val_loss": 0.7901,
+          "val_acc": 0.731,
+          "val_macro_f1": 0.6815,
+          "lr": 0.0008,
+          "epoch_time_sec": 16.67
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.6726,
+          "train_acc": 0.7614,
+          "val_loss": 0.8447,
+          "val_acc": 0.7347,
+          "val_macro_f1": 0.6866,
+          "lr": 0.0008,
+          "epoch_time_sec": 16.45
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.6439,
+          "train_acc": 0.7752,
+          "val_loss": 0.8669,
+          "val_acc": 0.7358,
+          "val_macro_f1": 0.6864,
+          "lr": 0.0008,
+          "epoch_time_sec": 16.91
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.6195,
+          "train_acc": 0.7881,
+          "val_loss": 0.8478,
+          "val_acc": 0.7259,
+          "val_macro_f1": 0.684,
+          "lr": 0.0008,
+          "epoch_time_sec": 17.21
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.6012,
+          "train_acc": 0.7994,
+          "val_loss": 0.854,
+          "val_acc": 0.7172,
+          "val_macro_f1": 0.6788,
+          "lr": 0.0008,
+          "epoch_time_sec": 17.09
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.5656,
+          "train_acc": 0.818,
+          "val_loss": 0.87,
+          "val_acc": 0.729,
+          "val_macro_f1": 0.6844,
+          "lr": 0.0004,
+          "epoch_time_sec": 16.58
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.5482,
+          "train_acc": 0.8251,
+          "val_loss": 0.8935,
+          "val_acc": 0.7339,
+          "val_macro_f1": 0.6864,
+          "lr": 0.0004,
+          "epoch_time_sec": 16.56
+        }
+      ],
+      "gate_analysis": {
+        "mean_gate_seq_weight": 0.4414,
+        "std_gate_seq_weight": 0.0746,
+        "short_reviews_le10_mean_gate": 0.4573,
+        "long_reviews_gt10_mean_gate": 0.4239
+      }
+    }
+  ],
+  "showcase_examples": [
+    {
+      "source": "Wisesight Test",
+      "text": "พล ศรีราชา - จิ๋ว เชียงราย รอบรองชนะเลิศ ระบบ 5/9 เฟรม 'SangSom 6 Red Open Grand Final 2017' @ Terminal 21 Korat",
+      "true_label": "เชิงกลาง",
+      "pred_label": "เชิงกลาง",
+      "probabilities": {
+        "เชิงกลาง": 0.9868,
+        "เชิงบวก": 0.0094,
+        "เชิงลบ": 0.0038
+      },
+      "top_attended_tokens": [
+        {
+          "token": "9",
+          "weight": 0.221
+        },
+        {
+          "token": "6",
+          "weight": 0.1029
+        },
+        {
+          "token": "รอบ",
+          "weight": 0.0795
+        },
+        {
+          "token": "final",
+          "weight": 0.0726
+        },
+        {
+          "token": "red",
+          "weight": 0.0624
+        },
+        {
+          "token": "terminal",
+          "weight": 0.0592
+        }
+      ],
+      "gate_seq_weight": 0.303,
+      "crm_issue": "ข้อคิดเห็นทั่วไป (General / Other)",
+      "crm_priority": "🟡 ปกติ (Medium)"
+    },
+    {
+      "source": "Wisesight Test",
+      "text": "ใช้ดีมากคะ เย็นสบายสดชื่น ไม่อับชื้น ห๊อม หอม ชอบมาก รักเลยsofy cooling fresh",
+      "true_label": "เชิงบวก",
+      "pred_label": "เชิงบวก",
+      "probabilities": {
+        "เชิงกลาง": 0.0114,
+        "เชิงบวก": 0.9859,
+        "เชิงลบ": 0.0027
+      },
+      "top_attended_tokens": [
+        {
+          "token": "ชอบ",
+          "weight": 0.3407
+        },
+        {
+          "token": "มาก",
+          "weight": 0.2392
+        },
+        {
+          "token": "หอม",
+          "weight": 0.099
+        },
+        {
+          "token": "สดชื่น",
+          "weight": 0.0477
+        },
+        {
+          "token": "ดีมาก",
+          "weight": 0.0462
+        },
+        {
+          "token": "รัก",
+          "weight": 0.0462
+        }
+      ],
+      "gate_seq_weight": 0.5097,
+      "crm_issue": "ข้อคิดเห็นทั่วไป (General / Other)",
+      "crm_priority": "🟢 ความพึงพอใจสูง (Low Priority)"
+    },
+    {
+      "source": "Wisesight Test",
+      "text": "เอาผลวิจัย เหี้ยงไส่หน้าแม่ง",
+      "true_label": "เชิงลบ",
+      "pred_label": "เชิงลบ",
+      "probabilities": {
+        "เชิงกลาง": 0.0049,
+        "เชิงบวก": 0.006,
+        "เชิงลบ": 0.9891
+      },
+      "top_attended_tokens": [
+        {
+          "token": "เหี้ย",
+          "weight": 0.5019
+        },
+        {
+          "token": "แม่",
+          "weight": 0.3319
+        },
+        {
+          "token": "ง",
+          "weight": 0.0608
+        },
+        {
+          "token": "ผลวิจัย",
+          "weight": 0.0495
+        },
+        {
+          "token": "เอา",
+          "weight": 0.0233
+        },
+        {
+          "token": "หน้า",
+          "weight": 0.0191
+        }
+      ],
+      "gate_seq_weight": 0.5813,
+      "crm_issue": "ข้อคิดเห็นทั่วไป (General / Other)",
+      "crm_priority": "🟠 เร่งด่วน (High)"
+    },
+    {
+      "source": "E-Commerce Demo (Shopee)",
+      "text": "ของจึ้งมากแม่ ตรงปกไม่จกตา แพ็คของดีเว่อร์ เต็มสิบไม่หักเลยจ้า",
+      "true_label": "เชิงบวก",
+      "dl_pred_label": "เชิงลบ",
+      "hybrid_crm_pred": "เชิงบวก",
+      "probabilities": {
+        "เชิงกลาง": 0.0274,
+        "เชิงบวก": 0.028,
+        "เชิงลบ": 0.9446
+      },
+      "top_attended_tokens": [
+        {
+          "token": "มาก",
+          "weight": 0.324
+        },
+        {
+          "token": "แม่",
+          "weight": 0.2277
+        },
+        {
+          "token": "เว่อร์",
+          "weight": 0.2143
+        },
+        {
+          "token": "ของดี",
+          "weight": 0.0498
+        },
+        {
+          "token": "ของ",
+          "weight": 0.0451
+        },
+        {
+          "token": "เลย",
+          "weight": 0.0394
+        }
+      ],
+      "gate_seq_weight": 0.5446,
+      "crm_issue": "คุณภาพสินค้าและความถูกต้อง (Product Quality)",
+      "crm_priority": "🟢 ความพึงพอใจสูง (Low Priority)"
+    },
+    {
+      "source": "E-Commerce Demo (TikTok Shop)",
+      "text": "งานบ้งมาก จกตาสุดๆ ไม่ตรงปกเลยสักนิด ผิดหวังมาก เสียดายเงิน",
+      "true_label": "เชิงลบ",
+      "dl_pred_label": "เชิงลบ",
+      "hybrid_crm_pred": "เชิงลบ",
+      "probabilities": {
+        "เชิงกลาง": 0.0108,
+        "เชิงบวก": 0.012,
+        "เชิงลบ": 0.9772
+      },
+      "top_attended_tokens": [
+        {
+          "token": "มาก",
+          "weight": 0.3736
+        },
+        {
+          "token": "มาก",
+          "weight": 0.1788
+        },
+        {
+          "token": "ไม่ตรงปก",
+          "weight": 0.1179
+        },
+        {
+          "token": "งาน",
+          "weight": 0.0861
+        },
+        {
+          "token": "เลย",
+          "weight": 0.0771
+        },
+        {
+          "token": "เสียดาย",
+          "weight": 0.0725
+        }
+      ],
+      "gate_seq_weight": 0.5844,
+      "crm_issue": "คุณภาพสินค้าและความถูกต้อง (Product Quality)",
+      "crm_priority": "🔴 วิกฤต / ด่วนที่สุด (Critical)"
+    },
+    {
+      "source": "E-Commerce Demo (Shopee)",
+      "text": "ได้รับพัสดุเรียบร้อยแล้วครับ สินค้าครบถ้วนตามสั่ง ยังไม่ได้ลองเปิดใช้งาน",
+      "true_label": "เชิงกลาง",
+      "dl_pred_label": "เชิงกลาง",
+      "hybrid_crm_pred": "เชิงกลาง",
+      "probabilities": {
+        "เชิงกลาง": 0.9324,
+        "เชิงบวก": 0.0518,
+        "เชิงลบ": 0.0158
+      },
+      "top_attended_tokens": [
+        {
+          "token": "พัสดุ",
+          "weight": 0.1613
+        },
+        {
+          "token": "ไม่",
+          "weight": 0.1541
+        },
+        {
+          "token": "สินค้า",
+          "weight": 0.1147
+        },
+        {
+          "token": "ได้รับ",
+          "weight": 0.1047
+        },
+        {
+          "token": "ยัง",
+          "weight": 0.1016
+        },
+        {
+          "token": "เรียบร้อย",
+          "weight": 0.0945
+        }
+      ],
+      "gate_seq_weight": 0.3686,
+      "crm_issue": "การจัดส่งและขนส่ง (Delivery & Logistics)",
+      "crm_priority": "🟡 ปกติ (Medium)"
+    },
+    {
+      "source": "E-Commerce Demo (Shopee)",
+      "text": "ร้านแพคของดีแต่ขนส่งส่งช้า",
+      "true_label": "ก่ำกึ่ง (ผสม)",
+      "dl_pred_label": "เชิงลบ",
+      "hybrid_crm_pred": "ก่ำกึ่ง (ผสม)",
+      "probabilities": {
+        "เชิงกลาง": 0.3711,
+        "เชิงบวก": 0.1436,
+        "เชิงลบ": 0.4854
+      },
+      "top_attended_tokens": [
+        {
+          "token": "แต่",
+          "weight": 0.2936
+        },
+        {
+          "token": "ส่งช้า",
+          "weight": 0.2788
+        },
+        {
+          "token": "ขนส่ง",
+          "weight": 0.1899
+        },
+        {
+          "token": "ดี",
+          "weight": 0.1873
+        },
+        {
+          "token": "ร้าน",
+          "weight": 0.0256
+        },
+        {
+          "token": "แพคของ",
+          "weight": 0.0248
+        }
+      ],
+      "gate_seq_weight": 0.4588,
+      "crm_issue": "การจัดส่งและขนส่ง (Delivery & Logistics)",
+      "crm_priority": "🟣 ก่ำกึ่ง / มีจุดต้องปรับปรุง (Mixed)"
+    }
+  ],
+  "error_analysis": {
+    "total_test_samples": 2617,
+    "total_errors_fusion": 745,
+    "error_rate_fusion": 0.2847,
+    "examples": [
+      {
+        "test_index": 2195,
+        "text": "จิ๋ว เชียงราย - ต๋อง มัตซูชิ รอบ 16 คน ระบบ 5/9 เฟรม 'SangSom 6 Red Open Grand Final 2017' @ Terminal 21 Korat",
+        "true_label": "เชิงบวก",
+        "pred_label": "เชิงกลาง",
+        "token_count": 22,
+        "probabilities": {
+          "เชิงกลาง": 0.9865,
+          "เชิงบวก": 0.0085,
+          "เชิงลบ": 0.005
+        },
+        "top_attended_tokens": [
+          {
+            "token": "9",
+            "weight": 0.1912
+          },
+          {
+            "token": "ต๋อง",
+            "weight": 0.1181
+          },
+          {
+            "token": "6",
+            "weight": 0.0909
+          },
+          {
+            "token": "รอบ",
+            "weight": 0.0814
+          },
+          {
+            "token": "final",
+            "weight": 0.0656
+          }
+        ],
+        "gate_seq_weight": 0.3143
+      },
+      {
+        "test_index": 2103,
+        "text": "แบงค็อก ยูไนเต็ด เผด็จศึกครับบบบ #ChangFAcupFinal",
+        "true_label": "เชิงบวก",
+        "pred_label": "เชิงกลาง",
+        "token_count": 7,
+        "probabilities": {
+          "เชิงกลาง": 0.9824,
+          "เชิงบวก": 0.0121,
+          "เชิงลบ": 0.0055
+        },
+        "top_attended_tokens": [
+          {
+            "token": "แบ",
+            "weight": 0.307
+          },
+          {
+            "token": "งค็อก",
+            "weight": 0.2631
+          },
+          {
+            "token": "changfacupfinal",
+            "weight": 0.1424
+          },
+          {
+            "token": "บบบ",
+            "weight": 0.1287
+          },
+          {
+            "token": "ยูไนเต็ด",
+            "weight": 0.0607
+          }
+        ],
+        "gate_seq_weight": 0.3218
+      },
+      {
+        "test_index": 1133,
+        "text": "เนื่องในวันครู ขอบคุณครูทุกคนที่สอนให้เราคูล เชิญ Tag เพื่อนทุกคนที่สอนให้คุณรู้จักปาร์ตี้ #SangSom #RedefineFullMoon",
+        "true_label": "เชิงบวก",
+        "pred_label": "เชิงกลาง",
+        "token_count": 23,
+        "probabilities": {
+          "เชิงกลาง": 0.982,
+          "เชิงบวก": 0.0148,
+          "เชิงลบ": 0.0032
+        },
+        "top_attended_tokens": [
+          {
+            "token": "เรา",
+            "weight": 0.1327
+          },
+          {
+            "token": "ปาร์ตี้",
+            "weight": 0.1085
+          },
+          {
+            "token": "tag",
+            "weight": 0.1039
+          },
+          {
+            "token": "ให้",
+            "weight": 0.0836
+          },
+          {
+            "token": "รู้จัก",
+            "weight": 0.0718
+          }
+        ],
+        "gate_seq_weight": 0.2989
+      },
+      {
+        "test_index": 1237,
+        "text": "การ์นิเย่ เอจเลส ไวท์ สูตรเพื่อผิวอายุ 30+ และมี SPF30/PA+++ เพราะเป็นเซรั่มครีมที่ลดเลือนริ้วรอบ ผิวกระจ่างใสคะ",
+        "true_label": "เชิงบวก",
+        "pred_label": "เชิงกลาง",
+        "token_count": 30,
+        "probabilities": {
+          "เชิงกลาง": 0.9784,
+          "เชิงบวก": 0.0155,
+          "เชิงลบ": 0.0061
+        },
+        "top_attended_tokens": [
+          {
+            "token": "รอบ",
+            "weight": 0.1388
+          },
+          {
+            "token": "นิ",
+            "weight": 0.1337
+          },
+          {
+            "token": "ริ้ว",
+            "weight": 0.0714
+          },
+          {
+            "token": "เย่",
+            "weight": 0.0622
+          },
+          {
+            "token": "อายุ",
+            "weight": 0.0518
+          }
+        ],
+        "gate_seq_weight": 0.3328
+      },
+      {
+        "test_index": 811,
+        "text": "C-HR มาแนวลดต้นทุนกับวัสดุ ตะเข็บหลอก ตามวิถีโตโยต้าเวย์ ระบบขับเคลื่อนและเครื่องยนต์คงจะเทียบชั้นกับ AWD+boxer engine ไม่ได้ เปรียบเหมือนนักมวยชกข้ามรุ่น",
+        "true_label": "เชิงลบ",
+        "pred_label": "เชิงกลาง",
+        "token_count": 32,
+        "probabilities": {
+          "เชิงกลาง": 0.9746,
+          "เชิงบวก": 0.0101,
+          "เชิงลบ": 0.0153
+        },
+        "top_attended_tokens": [
+          {
+            "token": "c",
+            "weight": 0.2402
+          },
+          {
+            "token": "hr",
+            "weight": 0.0956
+          },
+          {
+            "token": "โตโยต้า",
+            "weight": 0.0645
+          },
+          {
+            "token": "ต้นทุน",
+            "weight": 0.0408
+          },
+          {
+            "token": "ชั้น",
+            "weight": 0.0399
+          }
+        ],
+        "gate_seq_weight": 0.3519
+      },
+      {
+        "test_index": 1093,
+        "text": "และบางวันที่รู้สึกถึงผิวโทรม ดูอ่อนล้า แห้งเสียเป็นพิเศษให้สลับมาตบเบาๆ ด้วย Hada Labo Premium Lotion นะคะ :)",
+        "true_label": "เชิงลบ",
+        "pred_label": "เชิงกลาง",
+        "token_count": 24,
+        "probabilities": {
+          "เชิงกลาง": 0.9732,
+          "เชิงบวก": 0.0147,
+          "เชิงลบ": 0.0121
+        },
+        "top_attended_tokens": [
+          {
+            "token": "เสีย",
+            "weight": 0.3666
+          },
+          {
+            "token": "วันที่",
+            "weight": 0.1294
+          },
+          {
+            "token": "นะคะ",
+            "weight": 0.057
+          },
+          {
+            "token": "สลับ",
+            "weight": 0.0454
+          },
+          {
+            "token": "มา",
+            "weight": 0.0418
+          }
+        ],
+        "gate_seq_weight": 0.3388
+      },
+      {
+        "test_index": 38,
+        "text": "Mistine ก็ตลาดล่าง พรีเซนเตอร์ไม่รู้กี่คน ตัวท็อปทั้งนั้น คิดว่าดาราพวกนั้นใช้มิสทีนจริงๆหรือเปล่าล่ะ",
+        "true_label": "เชิงลบ",
+        "pred_label": "เชิงกลาง",
+        "token_count": 22,
+        "probabilities": {
+          "เชิงกลาง": 0.9731,
+          "เชิงบวก": 0.0114,
+          "เชิงลบ": 0.0155
+        },
+        "top_attended_tokens": [
+          {
+            "token": "พรีเซนเตอร์",
+            "weight": 0.1724
+          },
+          {
+            "token": "ใช้",
+            "weight": 0.1096
+          },
+          {
+            "token": "ตลาด",
+            "weight": 0.1037
+          },
+          {
+            "token": "มิสทีน",
+            "weight": 0.0968
+          },
+          {
+            "token": "นั้น",
+            "weight": 0.074
+          }
+        ],
+        "gate_seq_weight": 0.3579
+      },
+      {
+        "test_index": 128,
+        "text": "ใช้มา20กว่าปีCRVเท่าอายุลูกสาวคนโตไม่เปลี่ยนเพราะเศรษฐกิจตกสะเก็ด ขาดทุนทางการค้าใช้ดีตลอดไม่รวนให้เสียใจยังรักอยู่เหมือนเดิมอยากพาสามีไปดู #ฮอนด้าที่รัก #EnjoyHonda Thailand",
+        "true_label": "เชิงลบ",
+        "pred_label": "เชิงกลาง",
+        "token_count": 36,
+        "probabilities": {
+          "เชิงกลาง": 0.9707,
+          "เชิงบวก": 0.0183,
+          "เชิงลบ": 0.011
+        },
+        "top_attended_tokens": [
+          {
+            "token": "ดี",
+            "weight": 0.0846
+          },
+          {
+            "token": "เสียใจ",
+            "weight": 0.081
+          },
+          {
+            "token": "ใช้",
+            "weight": 0.0637
+          },
+          {
+            "token": "ยัง",
+            "weight": 0.058
+          },
+          {
+            "token": "เปลี่ยน",
+            "weight": 0.0492
+          }
+        ],
+        "gate_seq_weight": 0.3387
+      },
+      {
+        "test_index": 1192,
+        "text": "ไม่รู้ว่ะรู้แต่กินอะไรไม่อร่อย..แดร่กสปาย4ขวดเมานอนนับดาว",
+        "true_label": "เชิงกลาง",
+        "pred_label": "เชิงลบ",
+        "token_count": 18,
+        "probabilities": {
+          "เชิงกลาง": 0.0048,
+          "เชิงบวก": 0.0065,
+          "เชิงลบ": 0.9886
+        },
+        "top_attended_tokens": [
+          {
+            "token": "อร่อย",
+            "weight": 0.3798
+          },
+          {
+            "token": "ไม่",
+            "weight": 0.254
+          },
+          {
+            "token": "สปาย",
+            "weight": 0.1196
+          },
+          {
+            "token": "อะไร",
+            "weight": 0.0527
+          },
+          {
+            "token": "แด",
+            "weight": 0.0509
+          }
+        ],
+        "gate_seq_weight": 0.5591
+      },
+      {
+        "test_index": 523,
+        "text": "คือถ้าเข้า เนเจอร์ ก้ต้องเข้าอินนิสฟรี ด้วย รักพี่เสียดายน้อง ไปอีก",
+        "true_label": "เชิงกลาง",
+        "pred_label": "เชิงลบ",
+        "token_count": 15,
+        "probabilities": {
+          "เชิงกลาง": 0.0104,
+          "เชิงบวก": 0.0078,
+          "เชิงลบ": 0.9818
+        },
+        "top_attended_tokens": [
+          {
+            "token": "นิ",
+            "weight": 0.1969
+          },
+          {
+            "token": "ส",
+            "weight": 0.1565
+          },
+          {
+            "token": "ฟรี",
+            "weight": 0.1332
+          },
+          {
+            "token": "คือ",
+            "weight": 0.1198
+          },
+          {
+            "token": "อิน",
+            "weight": 0.1173
+          }
+        ],
+        "gate_seq_weight": 0.5734
+      },
+      {
+        "test_index": 445,
+        "text": "กูจะเลิกกินสิงห์ทุกอย่างกระทิงแดงก็จะเลิก",
+        "true_label": "เชิงกลาง",
+        "pred_label": "เชิงลบ",
+        "token_count": 11,
+        "probabilities": {
+          "เชิงกลาง": 0.0087,
+          "เชิงบวก": 0.012,
+          "เชิงลบ": 0.9793
+        },
+        "top_attended_tokens": [
+          {
+            "token": "เลิก",
+            "weight": 0.3033
+          },
+          {
+            "token": "เลิก",
+            "weight": 0.2211
+          },
+          {
+            "token": "จะ",
+            "weight": 0.1502
+          },
+          {
+            "token": "จะ",
+            "weight": 0.1077
+          },
+          {
+            "token": "กู",
+            "weight": 0.0457
+          }
+        ],
+        "gate_seq_weight": 0.5436
+      },
+      {
+        "test_index": 968,
+        "text": "MK ยิ้มกริ่มเลย พรุ่งนี้หมี่หยกเต็มร้าน หิวจัด ไม่ต้องเสียค่าโฆษณายุ่งยาก เป็นไวรัล ติดเทรนเรียบร้อย เพราะเรื่องวิธีการกินล้วนๆ 5555 😁😅",
+        "true_label": "เชิงกลาง",
+        "pred_label": "เชิงลบ",
+        "token_count": 25,
+        "probabilities": {
+          "เชิงกลาง": 0.0132,
+          "เชิงบวก": 0.0085,
+          "เชิงลบ": 0.9784
+        },
+        "top_attended_tokens": [
+          {
+            "token": "เสีย",
+            "weight": 0.6523
+          },
+          {
+            "token": "mk",
+            "weight": 0.0456
+          },
+          {
+            "token": "เลย",
+            "weight": 0.0401
+          },
+          {
+            "token": "รน",
+            "weight": 0.0362
+          },
+          {
+            "token": "เรียบร้อย",
+            "weight": 0.0291
+          }
+        ],
+        "gate_seq_weight": 0.5436
+      },
+      {
+        "test_index": 2363,
+        "text": "ชอบHonda City ที่สุดเลยครับมีไฟ Daytime ตั้งแต่รุ่นมาตรฐานเลยชอบที่สุดคับ ยี่ห้ออื่นต้องราคาแพงๆขึ้นไป",
+        "true_label": "เชิงกลาง",
+        "pred_label": "เชิงบวก",
+        "token_count": 22,
+        "probabilities": {
+          "เชิงกลาง": 0.0134,
+          "เชิงบวก": 0.9704,
+          "เชิงลบ": 0.0162
+        },
+        "top_attended_tokens": [
+          {
+            "token": "ชอบ",
+            "weight": 0.3642
+          },
+          {
+            "token": "ชอบ",
+            "weight": 0.338
+          },
+          {
+            "token": "เลย",
+            "weight": 0.0586
+          },
+          {
+            "token": "ราคาแพง",
+            "weight": 0.047
+          },
+          {
+            "token": "มาตรฐาน",
+            "weight": 0.0403
+          }
+        ],
+        "gate_seq_weight": 0.5264
+      },
+      {
+        "test_index": 476,
+        "text": "แต่ละเมนู​น่าโดนมากๆๆๆ😋😋😋😋",
+        "true_label": "เชิงกลาง",
+        "pred_label": "เชิงบวก",
+        "token_count": 6,
+        "probabilities": {
+          "เชิงกลาง": 0.0288,
+          "เชิงบวก": 0.9631,
+          "เชิงลบ": 0.0081
+        },
+        "top_attended_tokens": [
+          {
+            "token": "มาก",
+            "weight": 0.6368
+          },
+          {
+            "token": "โดน",
+            "weight": 0.2365
+          },
+          {
+            "token": "ๆๆๆ",
+            "weight": 0.0473
+          },
+          {
+            "token": "น่า",
+            "weight": 0.0449
+          },
+          {
+            "token": "เมนู",
+            "weight": 0.0177
+          }
+        ],
+        "gate_seq_weight": 0.5284
+      },
+      {
+        "test_index": 2476,
+        "text": "อยากเเดกฮอพพอต เอ็มเคก็ได้สัส หิว",
+        "true_label": "เชิงกลาง",
+        "pred_label": "เชิงบวก",
+        "token_count": 9,
+        "probabilities": {
+          "เชิงกลาง": 0.049,
+          "เชิงบวก": 0.9475,
+          "เชิงลบ": 0.0034
+        },
+        "top_attended_tokens": [
+          {
+            "token": "ก็ได้",
+            "weight": 0.2183
+          },
+          {
+            "token": "เ",
+            "weight": 0.218
+          },
+          {
+            "token": "อยาก",
+            "weight": 0.183
+          },
+          {
+            "token": "สัส",
+            "weight": 0.1243
+          },
+          {
+            "token": "เดก",
+            "weight": 0.1028
+          }
+        ],
+        "gate_seq_weight": 0.5158
+      },
+      {
+        "test_index": 804,
+        "text": "ถ้าลดได้จะพาไปกินบาบีก้อน ผ่ามมมมม",
+        "true_label": "เชิงกลาง",
+        "pred_label": "เชิงบวก",
+        "token_count": 11,
+        "probabilities": {
+          "เชิงกลาง": 0.0553,
+          "เชิงบวก": 0.9373,
+          "เชิงลบ": 0.0074
+        },
+        "top_attended_tokens": [
+          {
+            "token": "บาบี",
+            "weight": 0.1971
+          },
+          {
+            "token": "พา",
+            "weight": 0.1806
+          },
+          {
+            "token": "ผ่า",
+            "weight": 0.1747
+          },
+          {
+            "token": "จะ",
+            "weight": 0.0981
+          },
+          {
+            "token": "ไป",
+            "weight": 0.0883
+          }
+        ],
+        "gate_seq_weight": 0.5121
+      },
+      {
+        "test_index": 1528,
+        "text": "วันนี้ไปทาน สาขาบิ๊กซีหัวหมาก พนักงานบริการดีค่ะ แต่เสียแค่เรื่องการเติมอาหาร ช้ามากกกกค่ะ",
+        "true_label": "เชิงบวก",
+        "pred_label": "เชิงลบ",
+        "token_count": 22,
+        "probabilities": {
+          "เชิงกลาง": 0.0066,
+          "เชิงบวก": 0.0075,
+          "เชิงลบ": 0.9859
+        },
+        "top_attended_tokens": [
+          {
+            "token": "เสีย",
+            "weight": 0.5068
+          },
+          {
+            "token": "แค่",
+            "weight": 0.2307
+          },
+          {
+            "token": "แต่",
+            "weight": 0.0392
+          },
+          {
+            "token": "ดี",
+            "weight": 0.023
+          },
+          {
+            "token": "หมาก",
+            "weight": 0.0222
+          }
+        ],
+        "gate_seq_weight": 0.5655
+      },
+      {
+        "test_index": 1932,
+        "text": "เกลียดความรู้ทันของเพื่อน😅",
+        "true_label": "เชิงบวก",
+        "pred_label": "เชิงลบ",
+        "token_count": 5,
+        "probabilities": {
+          "เชิงกลาง": 0.0129,
+          "เชิงบวก": 0.0174,
+          "เชิงลบ": 0.9697
+        },
+        "top_attended_tokens": [
+          {
+            "token": "ความ",
+            "weight": 0.5709
+          },
+          {
+            "token": "เกลียด",
+            "weight": 0.1702
+          },
+          {
+            "token": "รู้ทัน",
+            "weight": 0.1333
+          },
+          {
+            "token": "ของ",
+            "weight": 0.0854
+          },
+          {
+            "token": "เพื่อน",
+            "weight": 0.0402
+          }
+        ],
+        "gate_seq_weight": 0.5551
+      },
+      {
+        "test_index": 2588,
+        "text": "เบียร์ยูเหมาะสำหรับคนที่ไม่ชอบรสขม รสชาติของเบียร์จะอ่อนๆนิ่มๆ โดยรวมๆก็ดื่มง่ายอ่ะค่ะ #เราเชียร์ยุ",
+        "true_label": "เชิงบวก",
+        "pred_label": "เชิงลบ",
+        "token_count": 27,
+        "probabilities": {
+          "เชิงกลาง": 0.0099,
+          "เชิงบวก": 0.0227,
+          "เชิงลบ": 0.9674
+        },
+        "top_attended_tokens": [
+          {
+            "token": "ชอบ",
+            "weight": 0.3678
+          },
+          {
+            "token": "ไม่",
+            "weight": 0.1913
+          },
+          {
+            "token": "ขม",
+            "weight": 0.0743
+          },
+          {
+            "token": "ที่",
+            "weight": 0.0659
+          },
+          {
+            "token": "รส",
+            "weight": 0.0627
+          }
+        ],
+        "gate_seq_weight": 0.5005
+      },
+      {
+        "test_index": 1582,
+        "text": "เดี๋ยวนี้พนักงานที่สนามบินบางคนทำไมถึงพูดจาและแสดงกิริยาออกมาแย่จัง เห็นเป็นต่างชาติแล้วเหวี่ยงภาษาไทย ถึงเค้าจะฟังไม่ออก แต่กิริยาที่ออกมาไม่น่าดูเลย เป็นคนไทยเองเห็นยังแย่",
+        "true_label": "เชิงบวก",
+        "pred_label": "เชิงลบ",
+        "token_count": 38,
+        "probabilities": {
+          "เชิงกลาง": 0.0364,
+          "เชิงบวก": 0.0105,
+          "เชิงลบ": 0.953
+        },
+        "top_attended_tokens": [
+          {
+            "token": "แย่",
+            "weight": 0.1061
+          },
+          {
+            "token": "ที่",
+            "weight": 0.0669
+          },
+          {
+            "token": "ไม่",
+            "weight": 0.0669
+          },
+          {
+            "token": "ที่",
+            "weight": 0.0564
+          },
+          {
+            "token": "พนักงาน",
+            "weight": 0.0485
+          }
+        ],
+        "gate_seq_weight": 0.5173
+      },
+      {
+        "test_index": 2386,
+        "text": "ขั้นต่ำสูงจังครับ ขอบคุณครับ",
+        "true_label": "เชิงลบ",
+        "pred_label": "เชิงบวก",
+        "token_count": 6,
+        "probabilities": {
+          "เชิงกลาง": 0.0245,
+          "เชิงบวก": 0.9727,
+          "เชิงลบ": 0.0027
+        },
+        "top_attended_tokens": [
+          {
+            "token": "ขอบคุณ",
+            "weight": 0.5296
+          },
+          {
+            "token": "สูง",
+            "weight": 0.1321
+          },
+          {
+            "token": "ครับ",
+            "weight": 0.1121
+          },
+          {
+            "token": "จัง",
+            "weight": 0.0881
+          },
+          {
+            "token": "ขั้นต่ำ",
+            "weight": 0.0752
+          }
+        ],
+        "gate_seq_weight": 0.5081
+      },
+      {
+        "test_index": 2043,
+        "text": "ช่วงนี้แสนสิริ กับเลอแปง (CP) มีปัญหาพอๆกันกันเลยนะ #ยัดไส้สไตล์",
+        "true_label": "เชิงลบ",
+        "pred_label": "เชิงบวก",
+        "token_count": 17,
+        "probabilities": {
+          "เชิงกลาง": 0.1206,
+          "เชิงบวก": 0.8726,
+          "เชิงลบ": 0.0067
+        },
+        "top_attended_tokens": [
+          {
+            "token": "สิริ",
+            "weight": 0.1746
+          },
+          {
+            "token": "แป",
+            "weight": 0.1568
+          },
+          {
+            "token": "ๆ",
+            "weight": 0.1405
+          },
+          {
+            "token": "เลอ",
+            "weight": 0.0785
+          },
+          {
+            "token": "พอ",
+            "weight": 0.0684
+          }
+        ],
+        "gate_seq_weight": 0.5111
+      },
+      {
+        "test_index": 224,
+        "text": "ธนาคารแข่งการปล่อยก็ซื้อคอนโดจนดีมานกับซับพลายไม่สอดคล้องกัน ราคาก็สูงไปดิ",
+        "true_label": "เชิงลบ",
+        "pred_label": "เชิงบวก",
+        "token_count": 20,
+        "probabilities": {
+          "เชิงกลาง": 0.144,
+          "เชิงบวก": 0.7909,
+          "เชิงลบ": 0.0651
+        },
+        "top_attended_tokens": [
+          {
+            "token": "ดี",
+            "weight": 0.3045
+          },
+          {
+            "token": "จน",
+            "weight": 0.2596
+          },
+          {
+            "token": "คอนโด",
+            "weight": 0.0916
+          },
+          {
+            "token": "ซื้อ",
+            "weight": 0.0576
+          },
+          {
+            "token": "มาน",
+            "weight": 0.0518
+          }
+        ],
+        "gate_seq_weight": 0.4371
+      },
+      {
+        "test_index": 881,
+        "text": "L'Oréal Paris ได้เลยค่ะ พอดีใช้เดย์ครีมอยู่ค่ะ ไม่ต้องใช้รองพื้นหรือBBแล้ว เดย์ครีมเอาอยู่ค่ะ ชอบมาก เลยหาซื้อไนซ์ครีม และมาร์คมาเพิ่มค่ะ",
+        "true_label": "เชิงลบ",
+        "pred_label": "เชิงบวก",
+        "token_count": 36,
+        "probabilities": {
+          "เชิงกลาง": 0.2419,
+          "เชิงบวก": 0.75,
+          "เชิงลบ": 0.008
+        },
+        "top_attended_tokens": [
+          {
+            "token": "ชอบ",
+            "weight": 0.4591
+          },
+          {
+            "token": "มาก",
+            "weight": 0.2795
+          },
+          {
+            "token": "ค่ะ",
+            "weight": 0.0426
+          },
+          {
+            "token": "เลย",
+            "weight": 0.0342
+          },
+          {
+            "token": "ซื้อ",
+            "weight": 0.018
+          }
+        ],
+        "gate_seq_weight": 0.415
+      }
+    ]
+  },
+  "total_pipeline_runtime_sec": 176.32
+}
